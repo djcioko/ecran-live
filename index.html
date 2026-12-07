@@ -3,8 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Event Board</title>
-  <link rel="stylesheet" href="style.css">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <title>WHY NOT — Petrecerea echipei</title>
+  <link rel="stylesheet" href="style.css?v=whynot1">
 
   <style>
     .cam-window {
@@ -136,9 +137,9 @@
   </div>
 
   <div class="free" id="boxBrand" data-key="brand">
-    <div class="brand" id="evBrand"> </div>
-    <h1 class="show-title" id="evTitle">MAJORAT BIANCA</h1>
-    <div class="sub" id="clock"></div>
+    <div class="brand" id="evBrand">WHY NOT</div>
+    <h1 class="show-title" id="evTitle">PETRECEREA ECHIPEI</h1>
+    <div class="sub" id="clock">Saloanele Why Not</div>
     <i class="handle"></i>
     <i class="handle-e"></i>
     <i class="handle-s"></i>
@@ -153,16 +154,16 @@
 
   <div class="msg free" id="msg" data-key="msg">
     <div class="who" id="msgWho">MESAJ</div>
-    <div class="text" id="text">La mulți ani, Bianca!</div>
+    <div class="text" id="text">WHY NOT — echipă frumoasă, seară de neuitat!</div>
     <i class="handle"></i>
     <i class="handle-e"></i>
     <i class="handle-s"></i>
   </div>
 
   <div class="guestbox free" id="guestBox" data-key="guest">
-    <div class="tag" id="guestTag">URARE INVITAT</div>
+    <div class="tag" id="guestTag">MESAJ COLEG</div>
     <div class="who" id="guestWho">așteptăm</div>
-    <div class="text" id="guestText">Mesajul rămâne până la următorul invitat.</div>
+    <div class="text" id="guestText">Mesajul rămâne până la următorul coleg.</div>
     <i class="handle"></i>
     <i class="handle-e"></i>
     <i class="handle-s"></i>
@@ -191,7 +192,7 @@
 
   <div class="qr-corner free" id="qrBox" data-key="qr">
     <div id="qr"></div>
-    <p id="qrLines">SCANEAZĂ<br>URARE + TOMBOLĂ</p>
+    <p id="qrLines">SCANEAZĂ<br>MESAJ + TOMBOLĂ</p>
     <i class="handle"></i>
     <i class="handle-e"></i>
     <i class="handle-s"></i>
@@ -200,7 +201,7 @@
   <div id="voice-unlock">
     <div style="text-align:center">
       <div style="font-size:64px">🔊</div>
-      <div class="brand" id="voiceBrand">MAJORAT BIANCA</div>
+      <div class="brand" id="voiceBrand">WHY NOT</div>
       <h2 style="margin:8px 0 0;font-size:32px">Apasă pentru voce</h2>
       <p style="opacity:.7">Urările se citesc în română după acest click.</p>
     </div>
@@ -209,18 +210,18 @@
   <div id="settingsPanel" class="settings" hidden>
     <div class="settings-card">
       <h2>Setări eveniment</h2>
-      <p class="settings-hint">Pentru azi: MAJORAT BIANCA. Poți schimba local, titlu, dată/oră.</p>
+      <p class="settings-hint">Petrecere firmă WHY NOT. Poți schimba local, titlu, dată/oră.</p>
 
       <label>Nume local / brand
-        <input id="setBrand" type="text" placeholder="ex. Restaurant X">
+        <input id="setBrand" type="text" placeholder="WHY NOT">
       </label>
 
       <label>Titlu eveniment
-        <input id="setTitle" type="text" placeholder="MAJORAT BIANCA">
+        <input id="setTitle" type="text" placeholder="PETRECEREA ECHIPEI">
       </label>
 
       <label>Subtitlu
-        <input id="setSub" type="text" placeholder="La mulți ani!">
+        <input id="setSub" type="text" placeholder="Saloanele Why Not">
       </label>
 
       <label>Data și ora evenimentului
@@ -228,7 +229,7 @@
       </label>
 
       <label>Text când ajunge la zero
-        <input id="setZero" type="text" placeholder="La mulți ani, Bianca!">
+        <input id="setZero" type="text" placeholder="Să înceapă petrecerea!">
       </label>
 
       <label>Etichetă mesaj jos
@@ -236,7 +237,7 @@
       </label>
 
       <label>Etichetă cutie invitat
-        <input id="setGuestTag" type="text" placeholder="URARE INVITAT">
+        <input id="setGuestTag" type="text" placeholder="MESAJ COLEG">
       </label>
 
       <label>Text QR linia 1
@@ -244,7 +245,7 @@
       </label>
 
       <label>Text QR linia 2
-        <input id="setQr2" type="text" placeholder="URARE + TOMBOLĂ">
+        <input id="setQr2" type="text" placeholder="MESAJ + TOMBOLĂ">
       </label>
 
       <div class="settings-actions">
@@ -268,12 +269,24 @@
   <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
   <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-database.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-  <script src="config.js"></script>
-  <script src="display.js"></script>
-  <script src="display-ui.js"></script>
+  <script src="config.js?v=whynot2"></script>
+  <script src="display.js?v=whynot2"></script>
+  <script src="display-ui.js?v=whynot2"></script>
 
   <script>
     (() => {
+      // șterge setări vechi (Albert / Bianca) ca să nu mai acopere WHY NOT
+      try {
+        const raw = localStorage.getItem("event-board-settings-v1");
+        if (raw) {
+          const s = JSON.parse(raw);
+          const t = ((s && s.title) || "") + " " + ((s && s.brand) || "");
+          if (/albert|bianca|botez|majorat/i.test(t)) {
+            localStorage.removeItem("event-board-settings-v1");
+          }
+        }
+      } catch (e) {}
+
       const KEY_DEVICE = "ecran_live_cam_device";
       const KEY_ON = "ecran_live_cam_on";
 
