@@ -12,30 +12,29 @@ window.TUUTI_FIREBASE = {
 
 window.TUUTI_GUEST_URL = "https://djcioko.github.io/EventInteractive-Pro/?id=test_dj";
 
-/* BOTEZ ALBERT — mesaje automate */
+/* PETRECERE FIRMĂ — SALOANELE WHY NOT */
 window.EVENT = {
-  brand: "",
-  title: "BOTEZ ALBERT",
-  subtitle: "Botezul lui Albert",
+  brand: "WHY NOT",
+  title: "PETRECEREA ECHIPEI",
+  subtitle: "Saloanele Why Not · frizerie · coafor · cosmetică",
   target: "",
-  zeroText: "Botez fericit, Albert!",
+  zeroText: "Să înceapă petrecerea!",
   msgWho: "MESAJ",
-  guestTag: "URARE INVITAT",
+  guestTag: "MESAJ COLEG",
   guestWho: "așteptăm",
-  guestText: "Mesajul rămâne până la următorul invitat.",
+  guestText: "Mesajul rămâne până la următorul coleg.",
   qrLine1: "SCANEAZĂ",
-  qrLine2: "URARE + TOMBOLĂ",
+  qrLine2: "MESAJ + TOMBOLĂ",
   wishes: [
-    "Bine ai venit în lume, Albert! Să ai parte de o viață plină de iubire și bucurii!",
-    "Dragă Albert, să crești sănătos, fericit și înconjurat de oameni dragi!",
-    "Felicitări pentru botezul lui Albert! Să vă umple casa de zâmbete și voie bună!",
-    "O zi specială pentru un băiețel minunat. Botez fericit, Albert!",
-    "Albert, să-ți fie drumul presărat cu iubire, noroc și clipe fericite!",
-    "Astăzi sărbătorim botezul lui Albert și bucuria unei familii minunate!",
-    "Să crești mare și voinic, Albert, și să ai parte de toate lucrurile frumoase!",
-    "Felicitări, Albert! Fie ca fiecare zi să-ți aducă o nouă bucurie!",
-    "Un gând bun și multă iubire pentru Albert, în această zi de neuitat!",
-    "Botez fericit, Albert! Să ai o copilărie senină și o viață plină de lumină!"
+    "WHY NOT — echipă frumoasă, seară de neuitat!",
+    "Un pahar sus pentru Saloanele Why Not și pentru toți colegii!",
+    "Frizerie, coafor, cosmetică — pasiune în fiecare zi. Azi sărbătorim împreună!",
+    "Mulțumim echipei Why Not pentru profesionalism și energie!",
+    "Să avem voie bună, dans și clipe frumoase toată noaptea!",
+    "De la 2001 până azi: pasiune pentru frumusețe. Why Not, la mulți ani de succes!",
+    "Colegi minunați, clienți fericiți — seara asta e a noastră!",
+    "Sănătate, zâmbete și proiecte frumoase pentru toată echipa Why Not!",
+    "Să curgă șampania și să rămână amintiri de neuitat!",
+    "Why Not? Pentru că meritați o seară epică. Petrecere fericită!"
   ]
 };
-
